@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danny - Web Developer & Designer</title>
+    <style>
+        /* CSS Styling */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #18bc9c;
+            --text-color: #333;
+            --bg-light: #f4f7f6;
+            --bg-white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--primary-color);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        nav .logo {
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Header / Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: var(--bg-white);
+            padding: 0 20px;
+            margin-top: 50px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        header p {
+            max-width: 600px;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Section Global */
+        section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        /* About Section */
+        #about {
+            background-color: var(--bg-white);
+            border-radius: 10px;
+            padding: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            margin-top: 40px;
+        }
+
+        .motto {
+            text-align: center;
+            font-style: italic;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        /* Resume Grid */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .resume-card {
+            background: var(--bg-white);
+            padding: 25px;
+            border-left: 4px solid var(--secondary-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .resume-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .resume-card .date {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .resume-card p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* Footer / Contact */
+        footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        footer h3 {
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info li a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+                padding: 15px;
+            }
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            nav ul li {
+                margin-left: 0;
+            }
+            header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home" class="logo">Danny Miftahul Fauzi</a>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#portfolio">Project</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <h1>Hello, I'm Danny</h1>
+        <h2>Web Developer & Designer</h2>
+        <p>Berbasis di Cirebon, Indonesia. Dengan keahlian dalam pengembangan dan desain web, saya memiliki dedikasi tinggi untuk menciptakan solusi yang kreatif dan inovatif.</p>
+        <a href="#contact" style="padding: 12px 25px; background: var(--secondary-color); color: #fff; text-decoration: none; border-radius: 5px; font-weight: bold;">Let's Work Together</a>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="motto">"Honest, Precise, Dependable: My Motto for Quality Service" <br> (Correct, Trustworthy, Promise)</div>
+        <p style="text-align: center;">Saya siap memberikan kontribusi berharga dalam dunia pengembangan dan desain web. Saya memiliki jiwa wirausaha untuk mengeksplorasi berbagai peluang dan tantangan bisnis. Selain menjadi Web Developer & Designer, mendengarkan musik dan membaca buku adalah kegiatan reflektif bagi saya hingga saat ini, dan saya menyukai segala hal tentang seni.</p>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-container">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">PHP</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">CodeIgniter</span>
+            <span class="skill-tag">Bootstrap</span>
+            <span class="skill-tag">jQuery</span>
+            <span class="skill-tag">Laragon</span>
+            <span class="skill-tag">Adobe Illustrator (Ai)</span>
+            <span class="skill-tag">Adobe Photoshop (Ps)</span>
+        </div>
+    </section>
+
+    <section id="resume">
+        <h2 class="section-title">Education & Activities</h2>
+        <div class="resume-grid">
+            <div class="resume-card">
+                <h3>Universitas Muhammadiyah Cirebon</h3>
+                <span class="date">2019 - 2023</span>
+                <p>Specialize in developing innovative web solutions and crafting engaging designs.</p>
+            </div>
+            <div class="resume-card">
+                <h3>Pondok Pesantren Minhajurrosyidin</h3>
+                <span class="date">2018 - 2019</span>
+                <p>East Jakarta. Pondok Pesantren Administration.</p>
+            </div>
+            <div class="resume-card">
+                <h3>SMA Xaverius Lampung</h3>
+                <span class="date">2016 - 2018</span>
+                <p>Sumatera. Natural Science.</p>
+            </div>
+            <div class="resume-card">
+                <h3>Lines TV</h3>
+                <span class="date">2023 - Sekarang</span>
+                <p>Journalist, Social Media Manager.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">Professional Projects</h2>
+        
+        <div class="resume-card">
+            <h3>Front End Developer - Rumah Sakit Ananda, Bekasi</h3>
+            <span class="date">Jul 2023 - Sekarang (Kontrak)</span>
+            <p>Bertanggung jawab untuk mengembangkan dan memelihara sistem perangkat lunak yang memastikan antarmuka pengguna (UI/UX) yang responsif, intuitif, dan fungsional untuk platform kesehatan. Melalui pemahaman mendalam tentang kebutuhan pengguna, saya terlibat dalam implementasi desain, menjalankan uji coba, dan memastikan optimalisasi kinerja sistem untuk memberikan pengalaman terbaik bagi pasien dan tenaga medis.</p>
+            <p><em>Tech: PHP, CodeIgniter, JavaScript, Bootstrap, Laragon, MySQL, CSS.</em></p>
+        </div>
+
+        <div class="resume-card">
+            <h3>Web Developer - PT Timor Lintas Nusantara</h3>
+            <span class="date">Des 2024 (Freelance - Tangerang)</span>
+            <p>Membuat Company Profile untuk perusahaan swasta nasional yang bergerak di bidang perdagangan umum, ISP, dan IT. Proses pengembangan proyek diselesaikan dalam waktu 1 minggu.</p>
+            <p><em>Tech: PHP, CodeIgniter, JavaScript, Bootstrap, Laragon, MySQL, CSS, jQuery.</em></p>
+        </div>
+
+        <div class="resume-card">
+            <h3>Web Developer - Aplikasi SIM Klinik</h3>
+            <span class="date">Nov 2024 (Freelance - Cirebon)</span>
+            <p>Membuat Aplikasi SIM Klinik berbasis website yang digunakan untuk penggajian dan absensi karyawan klinik. Proses pengembangan diselesaikan dalam jangka waktu 1 minggu.</p>
+            <p><em>Tech: PHP, CodeIgniter, JavaScript, Bootstrap, Laragon, MySQL, CSS, jQuery.</em></p>
+        </div>
+
+        <div class="resume-card">
+            <h3>UI Design - Platform Web Freelance</h3>
+            <span class="date">Feb 2022 (Freelance - India)</span>
+            <p>Menciptakan antarmuka yang intuitif, estetis, dan berfungsi secara efektif. Menggabungkan elemen desain yang bersih dan responsif agar pengguna dapat dengan mudah menavigasi situs. Pemilihan warna dan elemen grafis didasarkan pada keindahan alam dan dunia tumbuhan.</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h3>Hubungi Saya</h3>
+        <ul class="contact-info">
+            <li>Email: <a href="mailto:danny.roesuck@gmail.com">danny.roesuck@gmail.com</a></li>
+            <li>Phone/WA: <a href="tel:081573602841">0815 7360 2841</a></li>
+            <li>Instagram: <a href="https://instagram.com/Danny_mfthz" target="_blank">@Danny_mfthz</a></li>
+            <li>Website: <a href="https://pookuscreative.com/" target="_blank">pookuscreative.com</a></li>
+        </ul>
+        <p>&copy; 2026 Danny Miftahul Fauzi. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
